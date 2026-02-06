@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Younes Store | المتجر الرسمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        body { background-color: #050505; color: #ffffff; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        
+        .steam-card { background: #0a0a0a; border: 1px solid #222; border-radius: 15px; transition: 0.3s; overflow: hidden; }
+        .steam-card:hover { border-color: #fff; transform: translateY(-5px); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
+        
+        .offer-box { background: #0f0f0f; border: 1px solid #222; border-radius: 12px; cursor: pointer; transition: 0.2s; }
+        .selected-offer { border-color: #fff !important; background: #fff !important; color: #000 !important; }
+
+        .payment-option { border: 1px solid #222; background: #050505; cursor: pointer; transition: 0.3s; }
+        .payment-option.active { border-color: #fff; background: #fff; color: #000; }
+
+        .btn-white { background: #fff; color: #000; font-weight: 900; border-radius: 12px; transition: 0.3s; border: 1px solid #fff; }
+        .btn-white:hover { background: #000; color: #fff; }
+
+        .feature-card { background: #0a0a0a; border: 1px solid #111; padding: 20px; border-radius: 20px; text-align: center; }
+        .feature-icon { font-size: 24px; color: #fff; margin-bottom: 10px; display: block; }
+
+        .hidden { display: none; }
+        .animate-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* تحسين مظهر الماركي */
+        .scrolling-text { background: #fff; color: #000; font-weight: bold; padding: 5px 0; font-size: 12px; }
+    </style>
+</head>
+<body class="p-4 max-w-xl mx-auto pb-10">
+
+    <header class="flex justify-between items-center py-6 border-b border-gray-900 mb-8">
+        <div>
+            <h1 class="text-3xl font-900 tracking-tighter uppercase">Younes <span class="text-gray-600 font-light">Store</span></h1>
+            <p class="text-[9px] text-gray-500 tracking-[0.3em]">THE BEST IN ALGERIA</p>
+        </div>
+        <a href="https://t.me/younes_store100" target="_blank" class="text-white text-xl bg-white/5 w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:bg-white hover:text-black transition">
+            <i class="ri-telegram-line"></i>
+        </a>
+    </header>
+
+    <div id="main-menu" class="animate-in">
+        <div class="relative rounded-3xl overflow-hidden mb-8 h-40 flex items-center justify-center text-center p-6 border border-white/10">
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black z-10"></div>
+            <img src="https://i.postimg.cc/ydhmGjZZ/6f5b1ed3e43a17fe84c31a4ab6d09144.jpg" class="absolute inset-0 w-full h-full object-cover opacity-40">
+            <div class="relative z-20">
+                <h2 class="text-2xl font-900 mb-2 italic">سرعة . أمان . ثقة</h2>
+                <p class="text-xs text-gray-300 font-bold">اشحن ألعابك المفضلة الآن بأفضل الأسعار في السوق</p>
+            </div>
+        </div>
+
+        <div class="scrolling-text rounded-full mb-8 overflow-hidden">
+            <marquee>🔥 متوفر الآن شحن جميع الألعاب: فري فاير بالأيدي - ببجي موبايل - بلود سترايك - موبايل ليجندز 🔥</marquee>
+        </div>
+
+        <h3 class="text-sm font-bold text-gray-500 mb-6 uppercase tracking-widest flex items-center gap-2">
+            <span class="w-8 h-[1px] bg-gray-800"></span> الألعاب المتوفرة
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4 mb-12">
+            <div onclick="showOffers('freefire')" class="steam-card cursor-pointer group">
+                <img src="https://i.postimg.cc/HnH2WRmg/104897e70cb35b21dcf0e5d305f6e119.jpg" class="h-32 w-full object-cover group-hover:scale-105 transition">
+                <p class="p-3 text-center text-[10px] font-900 uppercase tracking-widest">Free Fire</p>
+            </div>
+            <div onclick="showOffers('pubg')" class="steam-card cursor-pointer group">
+                <img src="https://i.postimg.cc/263GXMDP/images_(1).jpg" class="h-32 w-full object-cover group-hover:scale-105 transition">
+                <p class="p-3 text-center text-[10px] font-900 uppercase tracking-widest">PUBG Mobile</p>
+            </div>
+            <div onclick="showOffers('bloodstrike')" class="steam-card cursor-pointer group">
+                <img src="https://i.postimg.cc/ydhmGjZZ/6f5b1ed3e43a17fe84c31a4ab6d09144.jpg" class="h-32 w-full object-cover group-hover:scale-105 transition">
+                <p class="p-3 text-center text-[10px] font-900 uppercase tracking-widest">Blood Strike</p>
+            </div>
+            <div onclick="showOffers('mlbb')" class="steam-card cursor-pointer group">
+                <img src="https://i.postimg.cc/L8hVsjcZ/images.jpg" class="h-32 w-full object-cover group-hover:scale-105 transition">
+                <p class="p-3 text-center text-[10px] font-900 uppercase tracking-widest">Mobile Legends</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-12">
+            <div class="feature-card">
+                <i class="ri-flashlight-fill feature-icon"></i>
+                <h4 class="text-xs font-bold mb-1">تسليم سريع</h4>
+                <p class="text-[9px] text-gray-500 italic">يتم الشحن فور تأكيد الدفع</p>
+            </div>
+            <div class="feature-card">
+                <i class="ri-shield-user-fill feature-icon"></i>
+                <h4 class="text-xs font-bold mb-1">شحن آمن</h4>
+                <p class="text-[9px] text-gray-500 italic">شحن رسمي 100% عبر الأيدي</p>
+            </div>
+            <div class="feature-card">
+                <i class="ri-price-tag-3-fill feature-icon"></i>
+                <h4 class="text-xs font-bold mb-1">أفضل الأسعار</h4>
+                <p class="text-[9px] text-gray-500 italic">أسعار تنافسية (CCP/Flexy)</p>
+            </div>
+            <div class="feature-card">
+                <i class="ri-customer-service-fill feature-icon"></i>
+                <h4 class="text-xs font-bold mb-1">دعم فني</h4>
+                <p class="text-[9px] text-gray-500 italic">تواصل معنا عبر تليجرام</p>
+            </div>
+        </div>
+
+        <div class="bg-white/5 p-6 rounded-3xl border border-white/5 mb-10 text-center">
+            <h4 class="text-xs font-bold mb-4 uppercase tracking-widest">كيفية الشحن؟</h4>
+            <div class="flex justify-between items-start text-[9px] font-bold text-gray-400">
+                <div class="w-1/4 italic text-white">1. اختر اللعبة</div>
+                <div class="w-1/4 italic text-white">2. اختر العرض</div>
+                <div class="w-1/4 italic text-white">3. أدخل الأيدي</div>
+                <div class="w-1/4 italic text-white">4. ادفع واستلم</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="offers-page" class="hidden animate-in">
+        <button onclick="goBack()" class="mb-6 text-gray-500 text-sm hover:text-white transition flex items-center gap-2">
+            <i class="ri-arrow-right-line"></i> العودة للمتجر
+        </button>
+        
+        <h2 id="game-title" class="text-3xl font-900 mb-8 uppercase italic border-r-4 border-white pr-4"></h2>
+
+        <div class="mb-6">
+            <h4 class="text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest">أسعار CCP / BaridiMob 💸</h4>
+            <div id="ccp-list" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <div class="mb-10">
+            <h4 class="text-[10px] font-bold text-gray-400 mb-3 uppercase tracking-widest">أسعار فليكسي (Flexy) 📱</h4>
+            <div id="flexy-list" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-2xl">
+            <div class="mb-6">
+                <label class="text-[10px] font-bold text-black uppercase mb-2 block">معرف اللاعب (Player ID)</label>
+                <input type="text" id="player-id" placeholder="مثال: 12345678" 
+                       class="w-full bg-gray-100 border border-gray-200 p-4 rounded-xl text-black outline-none focus:border-black transition">
+            </div>
+
+            <label class="text-[10px] font-bold text-black uppercase mb-2 block text-center">اختر طريقة الدفع للتأكيد</label>
+            <div class="grid grid-cols-3 gap-2 mb-8">
+                <div onclick="setPay('CCP')" id="p-ccp" class="payment-option p-3 rounded-xl text-center text-[10px] font-bold uppercase border-black text-black">CCP</div>
+                <div onclick="setPay('BARIDI')" id="p-baridi" class="payment-option p-3 rounded-xl text-center text-[10px] font-bold uppercase border-black text-black">Baridi</div>
+                <div onclick="setPay('FLEXY')" id="p-flexy" class="payment-option p-3 rounded-xl text-center text-[10px] font-bold uppercase border-black text-black">Flexy</div>
+            </div>
+
+            <button onclick="sendOrder()" class="w-full btn-white p-5 flex justify-center items-center gap-3">
+                إرسال الطلب الآن <i class="ri-telegram-fill text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer class="mt-20 pt-10 border-t border-gray-900 text-center">
+        <p class="text-[10px] text-gray-600 uppercase tracking-[0.3em] mb-4 italic">Developed by Younes Store</p>
+    </footer>
+
+    <script>
+        const BOT_TOKEN = "8516330856:AAGFR2ndSh_MCr8qSGQ1RYlWGTbLUj11Qhc";
+        const CHAT_ID = "8516330856";
+
+        let selectedGame = "";
+        let selectedOffer = "";
+        let selectedPayment = "";
+
+        const offersData = {
+            freefire: {
+                title: "Free Fire 💎",
+                ccp: [
+                    {q:"110 💎", p:"300 DA"}, {q:"220 💎", p:"650 DA"}, {q:"341 💎", p:"900 DA"},
+                    {q:"583 💎", p:"1500 DA"}, {q:"1188 💎", p:"2800 DA"}, {q:"2420 💎", p:"5200 DA"}
+                ],
+                flexy: [
+                    {q:"110 💎", p:"350 DA"}, {q:"220 💎", p:"750 DA"}, {q:"341 💎", p:"1050 DA"},
+                    {q:"583 💎", p:"1700 DA"}, {q:"1188 💎", p:"3200 DA"}, {q:"2420 💎", p:"5900 DA"}
+                ]
+            },
+            pubg: {
+                title: "PUBG Mobile 🔫",
+                ccp: [
+                    {q:"120 UC", p:"60 alf"}, {q:"325 UC", p:"140 alf"}, 
+                    {q:"385 UC", p:"160 alf"}, {q:"660 UC", p:"255 alf"},
+                    {q:"720 UC", p:"280 alf"}
+                ],
+                flexy: [
+                    {q:"60 UC", p:"35 alf"}, {q:"120 UC", p:"70 alf"}, 
+                    {q:"325 UC", p:"160 alf"}, {q:"385 UC", p:"180 alf"},
+                    {q:"660 UC", p:"270 alf"}, {q:"720 UC", p:"310 alf"}
+                ]
+            },
+            bloodstrike: {
+                title: "Blood Strike 🩸",
+                ccp: [
+                    {q:"105 GOLD", p:"250 DA"}, {q:"320 GOLD", p:"800 DA"}, 
+                    {q:"540 GOLD", p:"1300 DA"}, {q:"1100 GOLD", p:"2450 DA"},
+                    {q:"2260 GOLD", p:"4800 DA"}, {q:"5800 GOLD", p:"12000 DA"},
+                    {q:"Strike pass", p:"1000 DA"}
+                ],
+                flexy: [
+                    {q:"105 GOLD", p:"280 DA"}, {q:"320 GOLD", p:"900 DA"}, 
+                    {q:"540 GOLD", p:"1400 DA"}, {q:"1100 GOLD", p:"2700 DA"},
+                    {q:"2260 GOLD", p:"5250 DA"}, {q:"5800 GOLD", p:"13200 DA"},
+                    {q:"Strike pass", p:"1150 DA"}
+                ]
+            },
+            mlbb: {
+                title: "Mobile Legends ⚔️",
+                ccp: [
+                    {q:"278 💎", p:"1500 DA"}, {q:"571 💎", p:"2850 DA"},
+                    {q:"1192 💎", p:"5200 DA"}, {q:"1788 💎", p:"7600 DA"},
+                    {q:"3005 💎", p:"12800 DA"}, {q:"3606 💎", p:"15500 DA"}
+                ],
+                flexy: [
+                    {q:"278 💎", p:"1700 DA"}, {q:"571 💎", p:"3200 DA"},
+                    {q:"1192 💎", p:"5800 DA"}
+                ]
+            }
+        };
+
+        function showOffers(key) {
+            selectedGame = offersData[key].title;
+            document.getElementById('game-title').innerText = selectedGame;
+            renderList('ccp-list', offersData[key].ccp);
+            renderList('flexy-list', offersData[key].flexy);
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('offers-page').classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function renderList(id, list) {
+            const container = document.getElementById(id);
+            container.innerHTML = "";
+            list.forEach(item => {
+                const div = document.createElement('div');
+                div.className = "offer-box p-4 flex justify-between items-center text-[11px] font-bold";
+                div.innerHTML = `<span>${item.q}</span> <span class="text-white opacity-40">${item.p}</span>`;
+                div.onclick = () => {
+                    document.querySelectorAll('.offer-box').forEach(el => el.classList.remove('selected-offer'));
+                    div.classList.add('selected-offer');
+                    selectedOffer = item.q + " (" + item.p + ")";
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function setPay(m) {
+            selectedPayment = m;
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('active'));
+            document.getElementById('p-' + m.toLowerCase()).classList.add('active');
+        }
+
+        function goBack() {
+            document.getElementById('main-menu').classList.remove('hidden');
+            document.getElementById('offers-page').classList.add('hidden');
+        }
+
+        async function sendOrder() {
+            const pid = document.getElementById('player-id').value.trim();
+            if(!selectedOffer || !pid || !selectedPayment) return alert("❌ يرجى ملأ كافة البيانات!");
+
+            const fullMessage = `🚨 *طلب شحن جديد*\n\n🎮 *اللعبة:* ${selectedGame}\n💎 *العرض:* ${selectedOffer}\n🆔 *الأيدي:* \`${pid}\`\n💳 *طريقة الدفع:* ${selectedPayment}\n\n📍 @younes_store100`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ chat_id: CHAT_ID, text: fullMessage, parse_mode: "Markdown" })
+                });
+
+                if(response.ok) {
+                    alert("✅ تم إرسال طلبك! سيتم الشحن خلال دقائق.");
+                    location.reload();
+                } else {
+                    alert("❌ حدث خطأ، حاول مجدداً.");
+                }
+            } catch(e) {
+                alert("❌ فشل الاتصال بالخادم.");
+            }
+        }
+    </script>
+</body>
+</html>
